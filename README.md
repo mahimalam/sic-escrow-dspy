@@ -7,6 +7,8 @@ commitment before authorizing payment.
 
 The adapter discovers tools from the published
 [`sic-escrow-mcp` npm package](https://www.npmjs.com/package/sic-escrow-mcp).
+The standalone server command is
+[`npx -y sic-escrow-mcp`](https://github.com/siccfo/sic-escrow#mcp-quickstart).
 DSPy makes the MCP calls through its native tool interface. The demo gives each
 role a different test signer and scripts the agents' model responses, so it
 needs no API key. The host keeps payment approval outside the agents.
