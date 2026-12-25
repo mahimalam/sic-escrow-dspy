@@ -1,0 +1,19 @@
+Fresh Anvil chain 31337: upstream SIC and MockUSDC deployed
+Read-only default: no signer and no write tools
+Quote: 25 mock USDC, worker 24.875000, fee 0.125000
+Roles: distinct signers, worker cannot invoke poster approval
+Running separate DSPy ReAct agents with scripted local model responses
+Task 1 posted: 0xf6b8b6d3c1c4641d9697a85b8e9b76d16e601b33ae710e4dfd06b7516e19cae4
+Task 1 claimed: 0xb05d592c699e75e8e3994c2e536fae62ce86ee34570cb53f83fe41b9cc59cd82
+Task 1 submitted: 0x155042eb3ca4732fd26b1b0187982fca2160550b1d57cfca08aec6cab5327408
+Task 1 disputed within the review window: 0x0670deca47d7e5bad4e62e0874ba24fe26984afb1cc5a5c5c6156f335a1114c8
+Task 1 refunded by the arbiter, worker payout zero: 0x606c87350a673e15aa9b3b524a19aa99ea37f044cc15c57d350b6fc556c44b12
+Task 2 posted: 0xe43149b26e541d95ef048cc147e003c495695ffbf7bad7ae403b77034e821f62
+Task 2 claimed: 0x3e14cbe4ea073841d9c5a22f5c80596aa4f1deb8e5dee58dfb80ea4f856aaa1a
+Task 2 submitted: 0xc769ea66611113e94ea804477b233adac04bb83887804f3f3b553466884e6a5c
+Task 2 accepted: 0x7c6f9aba27e769612dd764a3788e11943266a7819faed154a4e70ca16a1e8f67
+Payout verified: worker +24.875000, treasury +0.125000 mock USDC
+Task 3 funded and directly assigned: 0x68fe6e465aff69f659697ddb3e1c00bc4de80507ad9aba8322ac5749f0c4c829
+Task 3 submitted with the published CLI and exact write-up: 0x336fc3f39acb1cbde81557cbbe1a7da8ba2b66a6eaa937803078ac313c57aef8
+Task 3 finalized after a silent three-day review: 0x43865a3e7482734978d13983d35480a4c322b8e3764044fb72690e92fb1b8f6e
+Finalized payout: worker +24.875000, treasury +0.125000 mock USDC

@@ -1,0 +1,45 @@
+name: Verify Anvil payouts
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  anvil:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install Foundry
+        run: |
+          npm install --prefix "$RUNNER_TEMP/foundry" --ignore-scripts --no-audit --no-fund \
+            @foundry-rs/anvil-linux-amd64@1.7.1 @foundry-rs/forge-linux-amd64@1.7.1
+          printf '%s\n' \
+            "$RUNNER_TEMP/foundry/node_modules/@foundry-rs/anvil-linux-amd64/bin" \
+            "$RUNNER_TEMP/foundry/node_modules/@foundry-rs/forge-linux-amd64/bin" >> "$GITHUB_PATH"
+      - name: Run the reviewer script
+        run: bash verify.sh
+      - name: Summarize verified outcomes
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'SUMMARY'
+          ## SIC DSPy on local Anvil
+
+          | Case | Verified worker balance change |
+          | --- | ---: |
+          | Wrong result disputed and refunded | 0 mock USDC |
+          | Correct result accepted | +24.875 mock USDC |
+          | Direct assignment finalized after a silent review | +24.875 mock USDC |
+
+          The default run exposed no signer and no write tools. All
+          transactions used mock USDC on a fresh loopback Anvil chain.
+          SUMMARY
